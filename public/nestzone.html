@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NestZone: one shared app for your household</title>
+<meta name="description" content="Chores, shopping, plans, money and house problems, live on every phone at home. A native iOS app built with Swift 6, SwiftUI, The Composable Architecture and a self-hosted Convex backend.">
+<link rel="canonical" href="https://walhallaa.com/nestzone">
+<link rel="icon" type="image/png" href="assets/media/nestzone-icon.png">
+<meta name="theme-color" content="#0d0818">
+<meta name="apple-itunes-app" content="app-id=6749852085">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="NestZone: one shared app for your household">
+<meta property="og:description" content="Everything your household needs, in one calm place. With the engineering behind it.">
+<meta property="og:image" content="https://walhallaa.com/assets/media/nestzone-icon.png">
+<meta property="og:url" content="https://walhallaa.com/nestzone">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0818; --panel:rgba(255,255,255,.05); --stroke:rgba(255,255,255,.11);
+    --text:#f4f1fb; --muted:#aaa2c0; --soft:#d6cfe9; --accent:#7b4df0; --accent-ink:#c3adff;
+    --radius:18px; --maxw:1060px;
+    --display:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,sans-serif;
+    --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(900px 620px at 50% -10%,#3a1f7a 0%,transparent 62%),radial-gradient(640px 480px at 92% 30%,#241252 0%,transparent 60%)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink);text-underline-offset:3px}
+  h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.025em;margin:0}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+  h3{font-size:1.18rem;line-height:1.25;margin-bottom:8px}
+  p{margin:0 0 14px}
+  .back{display:inline-block;margin-top:22px;padding:8px 14px;border:1px solid var(--stroke);border-radius:999px;background:var(--panel);color:var(--muted);text-decoration:none;font-size:13px;font-weight:500}
+  .back:hover{color:var(--text)}
+
+  header.hero{text-align:center;padding:52px 20px 26px}
+  .icon{width:104px;height:104px;border-radius:24%;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+  h1{font-size:clamp(2.8rem,8vw,4.6rem);margin-top:22px}
+  .tagline{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.55rem);color:var(--soft);margin:12px auto 0;max-width:30ch;line-height:1.3}
+  .sub{color:var(--muted);max-width:56ch;margin:14px auto 0}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 14px}
+  .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--stroke);background:var(--panel);color:var(--text)}
+  .btn-primary{background:var(--accent);border-color:transparent;box-shadow:0 14px 34px rgba(123,77,240,.45)}
+  .btn:hover{filter:brightness(1.12)}
+  .meta{color:var(--muted);font-size:.9rem}
+
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px,calc((100vw - var(--maxw))/2 + 20px)) 22px;scroll-padding-inline:20px}
+  .shots img{flex:0 0 auto;width:min(232px,64vw);height:auto;aspect-ratio:600/1266;border-radius:30px;border:1px solid var(--stroke);scroll-snap-align:start;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+
+  section{padding:52px 0}
+  .lede{color:var(--soft);max-width:64ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:20px}
+  .card p{color:var(--muted);font-size:.97rem;margin:0}
+  .plus{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);border:1px solid rgba(195,173,255,.35);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+
+  .hood{border-top:1px solid var(--stroke)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px;padding:0}
+  .stats div{border-top:2px solid var(--accent);padding-top:10px}
+  .stats dt{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .stats dd{margin:4px 0 0;font:700 1.7rem var(--display)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;list-style:none}
+  .tags li{font:500 .8rem var(--mono);border:1px solid var(--stroke);background:var(--panel);border-radius:8px;padding:5px 10px;color:var(--soft)}
+
+  article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;padding:34px 0;border-top:1px solid var(--stroke)}
+  article p{color:var(--muted);font-size:.98rem}
+  article ul{color:var(--muted);font-size:.98rem;padding-left:18px;margin:0 0 14px}
+  article li{margin-bottom:6px}
+  .src{font:500 .8rem var(--mono)}
+  pre{margin:0;overflow-x:auto;background:#120c22;border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;font:400 .78rem/1.7 var(--mono);color:#e4ddf7;tab-size:4}
+  pre .c{color:#8d84a8}
+  pre .k{color:#c3adff}
+  code{font:500 .86em var(--mono);color:var(--soft)}
+  @media (max-width:860px){article{grid-template-columns:minmax(0,1fr)}}
+
+  footer{border-top:1px solid var(--stroke);padding:30px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
+  footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="wrap"><a class="back" href="/#nestzone">← walhallaa.com</a></div>
+
+<header class="hero wrap">
+  <img class="icon" src="assets/media/nestzone-icon.png" alt="NestZone icon" width="104" height="104">
+  <h1>NestZone</h1>
+  <p class="tagline">Everything your household needs, in one calm place.</p>
+  <p class="sub">Chores, the shopping list, notes, plans, meals, movie night, money and the things that break. Whatever one person adds is on everyone's phone right away.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://apps.apple.com/app/id6749852085">Download on the App Store</a>
+    <a class="btn" href="#under-the-hood">Under the hood</a>
+    <a class="btn" href="https://github.com/orion-supernova/NestZone/tree/stage">Source on GitHub</a>
+  </div>
+  <p class="meta">iPhone · iOS 26 or later · English, Türkçe, Svenska · Free, with an optional NestZone Plus subscription</p>
+</header>
+
+<div class="shots" aria-label="Screenshots">
+  <img src="assets/media/nestzone-shot-1.jpg" alt="Today: what needs fixing, tonight's dinner, chores and Nestie" width="600" height="1266">
+  <img src="assets/media/nestzone-shot-2.jpg" alt="Shared chores" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-3.jpg" alt="Shopping list grouped by aisle" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-4.jpg" alt="Shared calendar agenda" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-5.jpg" alt="Money: balances and settle up" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-6.jpg" alt="Household chat" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-7.jpg" alt="Movie night: swipe to vote" width="600" height="1266" loading="lazy">
+  <img src="assets/media/nestzone-shot-8.jpg" alt="House problems board" width="600" height="1266" loading="lazy">
+</div>
+
+<main>
+<section class="wrap">
+  <h2>What it does</h2>
+  <p class="lede">Made for flatmates, couples and families who are tired of asking "did anyone buy milk?" in a group chat.</p>
+  <div class="grid">
+    <div class="card"><h3>Today</h3><p>What needs doing, what's for dinner and what's coming up. You pick the sections; a quiet day is just "All clear".</p></div>
+    <div class="card"><h3>Add anything</h3><p>One field for the lot. It works out whether a line is shopping, a chore, a note, a problem, a plan or an expense.</p></div>
+    <div class="card"><h3>Chores and shopping</h3><p>Shared lists that update live, with a fair record of who did what.</p></div>
+    <div class="card"><h3>Meals and movie night</h3><p>Recipes and a plan for the week, watchlists, and a swipe game that settles what to watch.</p></div>
+    <div class="card"><h3>Calendar<span class="plus">Plus</span></h3><p>Plans with menus and budgets, copied into your own calendars if you like, and your free and busy times shared with the house if you choose.</p></div>
+    <div class="card"><h3>Money<span class="plus">Plus</span></h3><p>Shared expenses, bills, budgets and one tap to settle up.</p></div>
+    <div class="card"><h3>House problems<span class="plus">Plus</span></h3><p>The dripping tap, with photos, parts, costs and the repair visit, kept for the next time it happens.</p></div>
+    <div class="card"><h3>Messages<span class="plus">Plus</span></h3><p>A house chat with replies, reactions, pins and polls. Report or block anyone who crosses a line.</p></div>
+    <div class="card"><h3>Invites in seconds</h3><p>Send a link or show a QR code that changes every ten minutes. One tap and they're in.</p></div>
+    <div class="card"><h3>Nestie</h3><p>A plant or pet that grows as the house gets things done. Every bit of it is drawn in code.</p></div>
+  </div>
+</section>
+
+<section class="wrap hood" id="under-the-hood">
+  <h2>Under the hood</h2>
+  <p class="lede">For people who like to look inside. One developer, one iOS app and one backend, both in a public repository.</p>
+  <dl class="stats">
+    <div><dt>Swift</dt><dd>~137k lines</dd></div>
+    <div><dt>Reducers</dt><dd>92</dd></div>
+    <div><dt>Dependency clients</dt><dd>33</dd></div>
+    <div><dt>Backend tables</dt><dd>46</dd></div>
+    <div><dt>Languages</dt><dd>3</dd></div>
+  </dl>
+  <ul class="tags">
+    <li>Swift 6 language mode</li><li>SwiftUI</li><li>The Composable Architecture</li><li>async/await</li><li>actors</li><li>Sendable</li><li>Mutex</li><li>AsyncThrowingStream</li><li>Combine</li><li>Foundation Models</li><li>StoreKit 2</li><li>EventKit</li><li>VisionKit</li><li>APNs</li><li>Convex</li><li>TypeScript</li><li>Xcode Cloud</li>
+  </ul>
+
+  <article>
+    <div>
+      <h3>Combine at the edge, async sequences everywhere else</h3>
+      <p>The Convex Swift client speaks Combine. Features never see it: each query is bridged into an <code>AsyncThrowingStream</code>, so a reducer reads live data with a plain <code>for try await</code> and cancelling the task tears the subscription down.</p>
+      <p>Every read is a live subscription. Nothing is fetched once and refreshed by hand.</p>
+      <p class="src"><a href="https://github.com/orion-supernova/NestZone/blob/stage/NestZone/Core/Network/ConvexConnection.swift">ConvexConnection.swift</a></p>
+    </div>
+<pre><span class="k">AsyncThrowingStream</span> { continuation <span class="k">in</span>
+    <span class="k">let</span> box = CancellableBox()
+    <span class="c">// A replaced client ends this attempt; the outer loop</span>
+    <span class="c">// re-opens the same query on the new one.</span>
+    <span class="k">let</span> (client, token) = supervisor.observe {
+        continuation.finish(throwing: TransportReplaced())
+    }
+    box.cancellable = client
+        .subscribe(to: name, with: args, yielding: T.<span class="k">self</span>)
+        .removeDuplicates()
+        .sink(
+            receiveCompletion: { <span class="c">/* map errors, finish */</span> },
+            receiveValue: { continuation.yield($0) }
+        )
+    continuation.onTermination = { _ <span class="k">in</span>
+        supervisor.stopObserving(token)
+        box.cancel()
+    }
+}</pre>
+  </article>
+
+  <article>
+    <div>
+      <h3>A connection that heals itself</h3>
+      <p>After a locked phone or a switch from Wi-Fi to cellular, a socket can look open and be dead, with an expired token behind it. A supervisor owns the client and replaces it:</p>
+      <ul>
+        <li>A long absence or a network change swaps in a fresh, already signed in client.</li>
+        <li>A short one is probed first, with a query nobody has asked before, so a cached answer can't pass for a live server.</li>
+        <li>Open subscriptions re-attach on their own. Features don't notice.</li>
+        <li>Tokens refresh before they expire, one exchange at a time, because the refresh token rotates.</li>
+      </ul>
+      <p class="src"><a href="https://github.com/orion-supernova/NestZone/blob/stage/NestZone/Core/Network/ConnectionSupervisor.swift">ConnectionSupervisor.swift</a></p>
+    </div>
+    <div>
+<pre><span class="c">// Deliberately not a task group. The SDK's calls end in a</span>
+<span class="c">// Rust future that ignores Swift cancellation, so a group</span>
+<span class="c">// would cancel the loser and then wait for it.</span>
+<span class="k">return try await</span> withTaskCancellationHandler {
+    <span class="k">try await</span> withCheckedThrowingContinuation { continuation <span class="k">in</span>
+        race.arm(continuation)
+        <span class="k">let</span> work = Task {
+            <span class="k">do</span> { race.finish(.success(<span class="k">try await</span> body())) }
+            <span class="k">catch</span> { race.finish(.failure(error)) }
+        }
+        <span class="k">let</span> timer = Task {
+            <span class="k">do</span> { <span class="k">try await</span> Task.sleep(for: limit) }
+            <span class="k">catch</span> { <span class="k">return</span> }
+            race.finish(.failure(DeadlineExpired()))
+        }
+        race.hold(work: work, timer: timer)
+    }
+} onCancel: {
+    race.finish(.failure(CancellationError()))
+}</pre>
+      <p class="src" style="margin-top:10px"><a href="https://github.com/orion-supernova/NestZone/blob/stage/NestZone/Core/Network/Deadline.swift">Deadline.swift</a></p>
+    </div>
+  </article>
+
+  <article>
+    <div>
+      <h3>On-device intelligence, kept on a short lead</h3>
+      <p>"Add anything" runs on plain rules first. When they're unsure, Apple's on-device model gets one question: which of six kinds is this line? Guided generation pins the answer to an enum, so the model has no way to invent a name, a date or an amount.</p>
+      <p>No Apple Intelligence, no problem: the sheet works on rules alone, and the line never goes to an AI service.</p>
+      <p class="src"><a href="https://github.com/orion-supernova/NestZone/blob/stage/NestZone/Features/Capture/CaptureClassifier.swift">CaptureClassifier.swift</a></p>
+    </div>
+<pre><span class="k">let</span> response = <span class="k">try await</span> session.respond(
+    to: <span class="k">"Line: \(text)"</span>,
+    generating: CaptureVerdict.<span class="k">self</span>,
+    includeSchemaInPrompt: <span class="k">true</span>,
+    <span class="c">// Greedy: the same line lands under the same chip</span>
+    <span class="c">// every time it is typed.</span>
+    options: GenerationOptions(samplingMode: .greedy)
+)
+<span class="k">return</span> response.content.kind</pre>
+  </article>
+
+  <article>
+    <div>
+      <h3>Architecture</h3>
+      <p>SwiftUI and The Composable Architecture in one module with four layers: App, Core, Design, Features.</p>
+      <ul>
+        <li>Features never reach into each other. They raise a delegate and one place decides where to go.</li>
+        <li>Each domain talks to the server through its own dependency client, so reducers are testable with <code>TestStore</code>.</li>
+        <li>Writes are optimistic, and every one owns its rollback.</li>
+        <li>The tabs draw from a cache while the session is still being restored.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Rendering and performance</h3>
+      <p>Nestie and its room are SwiftUI <code>Canvas</code> code, with no image assets or animation files.</p>
+      <ul>
+        <li>The tree is redrawn only when what it shows changes. The wind is a transform on that picture.</li>
+        <li>Per-frame canvases render asynchronously, and expensive shapes are cached behind a <code>Mutex</code>.</li>
+        <li>Heavy screens build over a few frames instead of in the tap.</li>
+        <li>Changes are measured with frame logs and sampling before and after.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <div>
+      <h3>Platform pieces</h3>
+      <ul>
+        <li>Liquid Glass design, with Reduce Motion alternatives.</li>
+        <li>Universal links and QR invites. Only a hash of each invite token is stored.</li>
+        <li>Sign in with Apple, with the session in the Keychain.</li>
+        <li>StoreKit 2 top-ups verified on the server against Apple's signature. RevenueCat handles the subscription.</li>
+        <li>EventKit in both directions: house plans into your calendars, and the times you choose to share into the house.</li>
+        <li>Push straight from the app's own server to APNs, with quiet hours.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Backend and shipping</h3>
+      <ul>
+        <li>Self-hosted Convex in TypeScript on an ARM server, behind a Cloudflare tunnel.</li>
+        <li>One deployment serves every app version still installed, so changes only add. Removals wait until the version census says it's safe.</li>
+        <li>The server owns the money maths: a client can't write a ledger that doesn't add up.</li>
+        <li>One script deploys the backend, publishes release notes and hands the build to Xcode Cloud.</li>
+      </ul>
+      <p class="src"><a href="https://github.com/orion-supernova/NestZone/tree/stage/backend/convex">backend/convex</a></p>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NestZone, by Murat Can Koç</span>
+    <span><a href="nestzone-privacy-terms.html">Privacy &amp; Terms</a> · <a href="mailto:info@walhallaa.com">info@walhallaa.com</a> · <a href="/">walhallaa.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
