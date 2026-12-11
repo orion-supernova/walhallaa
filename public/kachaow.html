@@ -3,71 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ka-Chaow Reader: read faster, one word at a time</title>
-<meta name="description" content="A reader for your own books. Ka-Chaow flashes one word at a time, Guided paces you through the page, Read turns real pages, and Listen reads aloud. EPUB, PDF, DOCX and TXT. English and Turkish.">
+<title>Ka-Chaow: EPUB &amp; PDF Reader with Text to Speech &amp; Speed Reading</title>
+<meta name="description" content="Ka-Chaow Reader is an ebook reader for EPUB, PDF and more, with text to speech and speed reading built in. Read on paper-like pages, listen as natural voices read aloud with every word lit, or speed-read one word at a time. For iPhone, iPad and Android.">
+<meta name="keywords" content="epub reader, pdf reader, ebook reader, text to speech, read aloud, speed reading, rsvp reader, audiobook, book reader app">
 <link rel="canonical" href="https://walhallaa.com/kachaow">
 <link rel="icon" type="image/png" href="assets/media/kachaow-icon.png">
+<link rel="apple-touch-icon" href="assets/media/kachaow-icon.png">
 <meta name="theme-color" content="#101014">
 <!-- When the App Store listing is live, add:
 <meta name="apple-itunes-app" content="app-id=6787198574"> -->
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ka-Chaow Reader: read faster, one word at a time">
-<meta property="og:description" content="Four ways to read the books you already have: Ka-Chaow, Guided, Read and Listen.">
-<meta property="og:image" content="https://walhallaa.com/assets/media/kachaow-icon.png">
+<meta property="og:site_name" content="walhallaa">
+<meta property="og:title" content="Ka-Chaow: EPUB &amp; PDF Reader · Text to Speech &amp; Speed Reading">
+<meta property="og:description" content="One app, three ways to read: turn paper-like pages, listen with every word lit, or speed-read in a flash. Your place follows you.">
+<meta property="og:image" content="https://walhallaa.com/assets/kachaow/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Ka-Chaow Reader: read it, listen to it, or speed-read it in a flash">
 <meta property="og:url" content="https://walhallaa.com/kachaow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ka-Chaow: EPUB &amp; PDF Reader · Text to Speech &amp; Speed Reading">
+<meta name="twitter:description" content="One app, three ways to read: turn paper-like pages, listen with every word lit, or speed-read in a flash.">
+<meta name="twitter:image" content="https://walhallaa.com/assets/kachaow/og.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ka-Chaow: EPUB & PDF Reader",
+  "alternateName": "Ka-Chaow Reader",
+  "description": "An ebook reader for EPUB, PDF and more, with text to speech and speed reading built in. Read on paper-like pages, listen as natural voices read aloud with every word lit, or speed-read one word at a time.",
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "iOS, iPadOS, Android",
+  "url": "https://walhallaa.com/kachaow",
+  "image": "https://walhallaa.com/assets/kachaow/og.jpg",
+  "screenshot": [
+    "https://walhallaa.com/assets/kachaow/01_read.webp",
+    "https://walhallaa.com/assets/kachaow/02_listen.webp",
+    "https://walhallaa.com/assets/kachaow/04_kachaow.webp"
+  ],
+  "inLanguage": ["en", "tr"],
+  "featureList": "EPUB reader, PDF reader with OCR, text to speech with word highlighting, speed reading (RSVP), guided reading, highlights and notes, daily reading goals and streaks",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Murat Can Koç", "url": "https://walhallaa.com" }
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/kachaow/04_kachaow.webp" type="image/webp">
 
 <style>
   :root{
-    --bg:#101014; --bg-2:#16161c; --panel:rgba(255,255,255,.04); --stroke:rgba(242,238,230,.11);
-    --text:#f2eee6; --muted:#a19d96; --soft:#d8d3c9; --red:#e23a3a; --red-ink:#ff7a6e;
-    --radius:18px; --maxw:1080px;
+    --bg:#101014; --bg-2:#16161c; --panel:rgba(255,255,255,.04); --panel-2:rgba(255,255,255,.07); --stroke:rgba(242,238,230,.11);
+    --text:#f2eee6; --muted:#a19d96; --soft:#d8d3c9; --red:#e23a3a; --red-ink:#ff7a6e; --paper:#f7f1e6; --ink:#1f1b17;
+    --radius:18px; --maxw:1120px;
     --display:"Fraunces",Georgia,"Times New Roman",serif;
     --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:radial-gradient(820px 560px at 78% -8%,rgba(226,58,58,.20) 0%,transparent 60%),radial-gradient(700px 520px at 0% 40%,rgba(242,238,230,.05) 0%,transparent 60%)}
   ::selection{background:var(--red);color:#fff}
+  img{max-width:100%}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
   a{color:var(--red-ink);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--red-ink);outline-offset:3px;border-radius:8px}
   h1,h2,h3{font-family:var(--display);font-optical-sizing:auto;line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:600}
-  h2{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:12px}
+  h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-bottom:14px}
   h3{font-size:1.2rem;line-height:1.25;margin-bottom:8px}
+  h2 .dot,h1 .dot{color:var(--red)}
   p{margin:0 0 14px}
   .eyebrow{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin:0 0 12px}
-  .back{display:inline-block;margin-top:22px;padding:8px 14px;border:1px solid var(--stroke);border-radius:999px;background:var(--panel);color:var(--muted);text-decoration:none;font-size:13px;font-weight:500}
+  .lede{color:var(--soft);max-width:62ch;font-size:1.05rem}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:10px;z-index:50}
+  .skip:focus{left:12px}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);background:rgba(16,16,20,.72);border-bottom:1px solid transparent;transition:border-color .2s}
+  .top.scrolled{border-bottom-color:var(--stroke)}
+  .top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .back{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
   .back:hover{color:var(--text)}
+  .brand{display:flex;align-items:center;gap:9px;font:600 15px var(--display);color:var(--text);text-decoration:none;white-space:nowrap}
+  .brand img{width:26px;height:26px;border-radius:7px}
+  .nav{display:flex;gap:4px;margin-left:auto}
+  .nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:999px}
+  .nav a:hover{color:var(--text);background:var(--panel)}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .pill:hover{filter:brightness(1.1)}
 
   /* hero */
-  .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;padding:40px 20px 24px}
-  .id{display:flex;align-items:center;gap:14px}
-  .icon{width:72px;height:72px;border-radius:24%;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
-  .soon{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text);border:1px solid rgba(226,58,58,.55);background:rgba(226,58,58,.12);border-radius:999px;padding:4px 10px}
-  h1{font-size:clamp(3rem,8.4vw,5.6rem);margin-top:22px;font-weight:700;letter-spacing:-.035em}
+  .hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;padding:48px 20px 20px}
+  .id{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .icon{width:64px;height:64px;border-radius:24%;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+  .soon{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text);border:1px solid rgba(226,58,58,.55);background:rgba(226,58,58,.12);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .kicker{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 0}
+  h1{font-size:clamp(2.7rem,7.2vw,5.2rem);margin-top:10px;font-weight:700;letter-spacing:-.035em}
   h1 .pv{color:var(--red)}
-  .tagline{font-family:var(--display);font-size:clamp(1.25rem,2.8vw,1.6rem);color:var(--soft);margin:14px 0 0;max-width:30ch;line-height:1.3}
+  .tagline{font-family:var(--display);font-size:clamp(1.35rem,3vw,1.85rem);color:var(--soft);margin:14px 0 0;line-height:1.25}
+  .tagline em{font-style:normal;color:var(--text)}
   .sub{color:var(--muted);max-width:52ch;margin:16px 0 0}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
-  .btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 20px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--stroke);background:var(--panel);color:var(--text);line-height:1.2}
-  .btn small{font:500 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 14px}
+  .btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 18px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--stroke);background:var(--panel);color:var(--text);line-height:1.2}
+  .btn small{font:500 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .btn-store{cursor:default}
-  .btn-primary{background:var(--red);border-color:transparent;box-shadow:0 14px 34px rgba(226,58,58,.35);flex-direction:row;align-items:center}
+  .btn-primary{background:var(--red);border-color:transparent;box-shadow:0 14px 34px rgba(226,58,58,.35)}
+  .btn-primary small{color:rgba(255,255,255,.8)}
   a.btn:hover{filter:brightness(1.12)}
-  .meta{color:var(--muted);font-size:.9rem}
+  .meta{color:var(--muted);font-size:.9rem;margin:0}
 
-  .phone{justify-self:center;position:relative;width:min(300px,72vw);aspect-ratio:420/914;border-radius:46px;padding:10px;background:linear-gradient(160deg,#2a2a31,#0c0c0f);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
-  .phone video,.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:37px;background:#0c0c0f}
+  .fan{position:relative;aspect-ratio:1/1.24;max-width:480px;width:100%;justify-self:center}
+  .fan img{position:absolute;top:0;width:52%;height:auto;border-radius:22px;box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);background:#0c0c0f}
+  .fan .f1{left:0;top:9%;transform:rotate(-7deg);z-index:1}
+  .fan .f2{left:24%;top:0;z-index:3}
+  .fan .f3{right:0;top:9%;transform:rotate(7deg);z-index:2}
 
   /* live RSVP demo */
-  .demo{margin:30px auto 0;max-width:var(--maxw);padding:0 20px}
   .stage{position:relative;border:1px solid var(--stroke);border-radius:24px;background:linear-gradient(180deg,var(--bg-2),#0d0d11);padding:56px 20px 22px;overflow:hidden}
   .stage::before,.stage::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--red);border-radius:2px;opacity:.85}
   .stage::before{top:30px}
@@ -80,36 +137,103 @@
   .controls .hint{color:var(--muted);font-size:.85rem;margin:0}
   .wpm{display:flex;align-items:center;gap:10px;font:500 .8rem var(--mono);color:var(--soft)}
   .wpm button{width:36px;height:36px;border-radius:10px;border:1px solid var(--stroke);background:var(--panel);color:var(--text);font:600 1rem var(--body);cursor:pointer}
-  .wpm button:hover{background:rgba(255,255,255,.08)}
+  .wpm button:hover{background:var(--panel-2)}
   .wpm output{min-width:72px;text-align:center}
   .play{min-width:84px;height:36px;border-radius:10px;border:0;background:var(--red);color:#fff;font:600 .9rem var(--body);cursor:pointer}
 
-  .shots{display:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(20px,calc((100vw - var(--maxw))/2 + 20px)) 10px;scroll-padding-inline:20px}
-  .shots.has{display:flex}
-  .shots img{flex:0 0 auto;width:min(232px,64vw);height:auto;border-radius:28px;border:1px solid var(--stroke);scroll-snap-align:start;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+  section{padding-top:88px}
+  .center{text-align:center}
+  .center .lede{margin-left:auto;margin-right:auto}
 
-  section.wrap{padding-top:64px;padding-bottom:8px}
-  .lede{color:var(--soft);max-width:62ch}
-  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
-  .mode{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:22px}
-  .mode .n{font:500 .7rem var(--mono);letter-spacing:.12em;color:var(--muted)}
-  .mode h3{font-size:1.5rem;margin:8px 0 8px}
-  .mode h3 i{font-style:normal;color:var(--red)}
-  .mode p{color:var(--muted);font-size:.97rem;margin:0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:26px}
+  /* three ways strip */
+  .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+  .way{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:22px;transition:background .2s,border-color .2s}
+  .way:hover{background:var(--panel-2);border-color:rgba(226,58,58,.45)}
+  .way .n{font:500 .7rem var(--mono);letter-spacing:.12em;color:var(--red-ink)}
+  .way h3{font-size:1.7rem;margin:6px 0 6px}
+  .way p{color:var(--muted);font-size:.97rem;margin:0}
+  .follow{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;color:var(--soft);font-size:.97rem;text-align:center}
+  .follow svg{flex:none;color:var(--red-ink)}
+
+  /* mode rows */
+  .mode{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+  .mode.flip .shot{order:2}
+  .mode .shot{justify-self:center;width:min(320px,78vw)}
+  .mode .shot img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--stroke);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .ticks{list-style:none;padding:0;margin:20px 0 0}
+  .ticks li{position:relative;padding:12px 0 12px 30px;border-top:1px solid var(--stroke);color:var(--muted)}
+  .ticks li b{color:var(--text);font-weight:600}
+  .ticks li::before{content:"";position:absolute;left:2px;top:19px;width:14px;height:8px;border-left:2px solid var(--red-ink);border-bottom:2px solid var(--red-ink);transform:rotate(-45deg)}
+  .tag{display:inline-block;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+  .tag.pro{color:var(--red-ink);border:1px solid rgba(255,122,110,.45)}
+  .tag.free{color:#8fd6ad;border:1px solid rgba(143,214,173,.4)}
+  .tag.next{color:#f0c674;border:1px solid rgba(240,198,116,.45);background:rgba(240,198,116,.08)}
+  .speed-demo{margin-top:24px}
+
+  /* screenshot strip */
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(20px,calc((100vw - var(--maxw))/2 + 20px)) 16px;scroll-padding-inline:20px;scrollbar-width:thin}
+  .shots img{flex:0 0 auto;width:min(220px,58vw);height:auto;border-radius:22px;border:1px solid var(--stroke);scroll-snap-align:start;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+
+  /* library */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
   .card{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:20px}
-  .card p{color:var(--muted);font-size:.97rem;margin:0}
-  .pro-tag{font:500 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red-ink);border:1px solid rgba(255,122,110,.4);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .card h3{font-size:1.12rem}
+  .card p{color:var(--muted);font-size:.96rem;margin:0}
+  .card.wide{grid-column:1/-1}
   .formats{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
   .formats li{font:500 .8rem var(--mono);border:1px solid var(--stroke);background:var(--panel);border-radius:8px;padding:5px 10px;color:var(--soft)}
+  .inks{display:flex;gap:6px;margin:10px 0 0}
+  .inks i{width:22px;height:10px;border-radius:3px;display:block}
+  .nextup{margin-top:34px;border:1px dashed rgba(240,198,116,.35);border-radius:22px;padding:26px 22px 22px;background:rgba(240,198,116,.03)}
+  .nextup h3{font-size:1.45rem;margin-bottom:6px}
+  .nextup .grid{margin-top:18px}
+  .nextup .card{background:rgba(255,255,255,.025)}
 
-  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-  .listen ul{list-style:none;padding:0;margin:18px 0 0}
-  .listen li{padding:14px 0;border-top:1px solid var(--stroke);color:var(--muted)}
-  .listen li b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+  /* friends (coming soon) */
+  .friends{position:relative;border:1px solid rgba(240,198,116,.3);border-radius:28px;padding:44px 32px;background:radial-gradient(600px 400px at 85% 10%,rgba(240,198,116,.08),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px;align-items:center}
+  .ribbon{display:inline-flex;align-items:center;gap:8px;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#f0c674;border:1px solid rgba(240,198,116,.5);background:rgba(240,198,116,.1);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .ribbon::before{content:"";width:7px;height:7px;border-radius:50%;background:#f0c674}
+  .flist{list-style:none;padding:0;margin:18px 0 0}
+  .flist li{padding:12px 0;border-top:1px solid var(--stroke);color:var(--muted)}
+  .flist li b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+  .promise{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(143,214,173,.07);border:1px solid rgba(143,214,173,.25);color:var(--soft);font-size:.95rem}
+  .promise svg{flex:none;margin-top:2px;color:#8fd6ad}
+  .honest{color:var(--muted);font-size:.85rem;margin:14px 0 0}
 
-  .pro{border-top:1px solid var(--stroke)}
-  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+  /* CSS phone mock (illustration only) */
+  .mock{justify-self:center;width:min(290px,78vw)}
+  .mphone{border-radius:42px;padding:9px;background:linear-gradient(160deg,#2a2a31,#0c0c0f);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+  .mscreen{position:relative;border-radius:34px;background:var(--paper);color:var(--ink);padding:14px 14px 16px;font:400 12px/1.4 var(--body);overflow:hidden;min-height:560px;padding-bottom:64px}
+  .island{width:84px;height:24px;border-radius:14px;background:#0c0c0f;margin:0 auto 12px}
+  .mscreen h5{font:600 22px/1.1 var(--display);margin:4px 2px 10px;letter-spacing:-.01em}
+  .gh{font:500 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8a8076;margin:12px 4px 6px}
+  .kc{background:#fffdf8;border:1px solid #e7dfd2;border-radius:14px}
+  .row{display:flex;align-items:center;gap:10px;padding:9px 11px}
+  .row + .row{border-top:1px solid #eee6da}
+  .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--body);color:#fff;flex:none}
+  .a1{background:#c0574a}.a2{background:#4f7a6b}.a3{background:#6a5d9e}
+  .who{flex:1;min-width:0}
+  .who .nm{font-weight:600;font-size:12px}
+  .who .st{font-size:10.5px;color:#6e655c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who .st b{color:var(--ink);font-weight:600}
+  .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:4px;vertical-align:1px;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .cov{width:24px;height:35px;border-radius:3px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .c1{background:linear-gradient(135deg,#7b2d2d,#3e1616)}.c2{background:linear-gradient(135deg,#d5c08f,#9c8352)}.c3{background:linear-gradient(135deg,#27465e,#132433)}
+  .streak{display:flex;align-items:center;gap:10px;padding:11px 12px}
+  .flame{width:30px;height:30px;border-radius:9px;background:#fde6e0;display:grid;place-items:center;color:var(--red);flex:none}
+  .streak .big{font:700 16px var(--display)}
+  .nudge{margin-left:auto;font:600 10.5px var(--body);color:var(--red);border:1px solid #f1c6bd;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .quote{padding:11px 12px}
+  .quote q{display:block;font:italic 400 12.5px/1.45 var(--display);color:#3a332c;border-left:2px solid #e8b04b;padding-left:9px;quotes:none}
+  .reacts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .reacts span{font-size:10.5px;background:#f2ebdf;border-radius:999px;padding:2px 8px;color:#5a5047}
+  .mtabs{position:absolute;left:10px;right:10px;bottom:12px;display:flex;justify-content:space-around;padding:9px 6px;border-radius:18px;background:#fffdf8;border:1px solid #e7dfd2;font:500 10px var(--body);color:#8a8076}
+  .mtabs .on{color:var(--red);font-weight:600}
+  .mock figcaption{color:var(--muted);font-size:.8rem;text-align:center;margin-top:12px}
+
+  /* pro */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
   .plan{position:relative;background:var(--panel);border:1px solid var(--stroke);border-radius:var(--radius);padding:24px 22px}
   .plan.best{border-color:rgba(226,58,58,.6);background:linear-gradient(180deg,rgba(226,58,58,.10),rgba(226,58,58,.02))}
   .plan .badge{position:absolute;top:-11px;left:20px;font:500 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:999px;padding:4px 10px}
@@ -117,144 +241,308 @@
   .price{font:700 2.4rem var(--display);letter-spacing:-.02em}
   .price span{font:500 .95rem var(--body);color:var(--muted);letter-spacing:0}
   .plan p{color:var(--muted);font-size:.93rem;margin:8px 0 0}
-  .fine{color:var(--muted);font-size:.85rem;margin-top:18px;max-width:78ch}
-  .includes{columns:2 260px;column-gap:28px;padding:0;margin:26px 0 0;list-style:none}
-  .includes li{break-inside:avoid;padding:10px 0 10px 22px;position:relative;color:var(--soft);font-size:.97rem}
-  .includes li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:2px;background:var(--red);border-radius:2px}
+  .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+  .compare .card h3{display:flex;align-items:center;gap:8px}
+  .compare ul{margin:12px 0 0;padding:0;list-style:none}
+  .compare li{padding:8px 0 8px 22px;position:relative;color:var(--soft);font-size:.96rem;border-top:1px solid var(--stroke)}
+  .compare li:first-child{border-top:0}
+  .compare li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:2px;background:var(--red);border-radius:2px}
+  .compare li small{color:var(--muted);font-size:.86rem}
+  .fine{color:var(--muted);font-size:.85rem;margin-top:18px;max-width:80ch}
 
-  .privacy{border-top:1px solid var(--stroke)}
-  .privacy .grid .card h3{font-size:1.05rem}
+  /* faq */
+  .faq{max-width:820px}
+  details{border-top:1px solid var(--stroke);padding:4px 0}
+  details:last-of-type{border-bottom:1px solid var(--stroke)}
+  summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;position:relative;font-weight:600;font-size:1.02rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:12px;font:400 1.5rem var(--body);color:var(--muted);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:0 0 16px;max-width:70ch}
 
-  footer{border-top:1px solid var(--stroke);padding:30px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
+  /* final cta */
+  .final{margin-top:96px;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:64px 20px;text-align:center;background:radial-gradient(500px 260px at 50% 0%,rgba(226,58,58,.16),transparent 70%)}
+  .final h2{margin-bottom:10px}
+  .final .cta{justify-content:center}
+
+  footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
   footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 
-  @media (max-width:860px){
-    .hero{grid-template-columns:minmax(0,1fr);text-align:left}
-    .phone{width:min(260px,70vw)}
-    .split{grid-template-columns:minmax(0,1fr)}
+  @media (max-width:900px){
+    .nav{display:none}
+    .top .pill{margin-left:auto}
+    .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}
+    .fan{max-width:400px;margin-top:8px}
+    .fan .f1{left:3%}
+    .fan .f3{right:3%}
+    .ways{grid-template-columns:minmax(0,1fr)}
+    .mode{grid-template-columns:minmax(0,1fr);gap:32px}
+    .mode .shot,.mode.flip .shot{order:2}
+    .friends{grid-template-columns:minmax(0,1fr);padding:30px 20px}
+    .compare{grid-template-columns:minmax(0,1fr)}
+    section{padding-top:68px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (max-width:460px){
+    .back{display:none}
+    .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live{animation:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap"><a class="back" href="/#kachaow">← walhallaa.com</a></div>
+<div class="top" id="top">
+  <div class="wrap">
+    <a class="back" href="/#kachaow" aria-label="Back to walhallaa.com">← walhallaa</a>
+    <a class="brand" href="#"><img src="assets/media/kachaow-icon.png" alt="" width="26" height="26">Ka-Chaow</a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#ways">Read · Listen · Speed</a>
+      <a href="#library">Library</a>
+      <a href="#friends">Friends</a>
+      <a href="#pro">Pro</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="pill" href="https://kachaow.walhallaa.com/android">Join the Android beta</a>
+  </div>
+</div>
 
 <header class="hero wrap">
   <div>
     <div class="id">
-      <img class="icon" src="assets/media/kachaow-icon.png" alt="Ka-Chaow Reader icon" width="72" height="72">
-      <span class="soon">Coming soon</span>
+      <img class="icon" src="assets/media/kachaow-icon.png" alt="Ka-Chaow Reader app icon" width="64" height="64">
+      <span class="soon">Coming soon to the stores</span>
     </div>
+    <p class="kicker">EPUB &amp; PDF Reader · Text to Speech &amp; Speed Reading</p>
     <h1>Ka-Ch<span class="pv">a</span>ow Reader</h1>
-    <p class="tagline">Read the way your mind wants to.</p>
-    <p class="sub">Bring your own books and read them four ways. Ka-Chaow flashes one word at a time, Guided paces you down the page, Read turns real pages, and Listen reads the book aloud. Your library stays on your phone.</p>
+    <p class="tagline">One app, three ways to read. <em>Read it, listen to it, or fly through it.</em></p>
+    <p class="sub">Bring your own books. Turn paper-like pages, let a natural voice read aloud while every word lights up, or switch on Ka-Chaow and speed-read one word at a time. Change your mind mid-chapter: your place comes with you.</p>
     <div class="cta">
       <!-- Live: https://apps.apple.com/app/id6787198574 -->
       <span class="btn btn-store" aria-label="App Store, coming soon"><small>Coming soon on the</small>App Store</span>
       <!-- Live: https://play.google.com/store/apps/details?id=com.walhallaa.kachaowReader.v02 -->
       <span class="btn btn-store" aria-label="Google Play, coming soon"><small>Coming soon on</small>Google Play</span>
-      <a class="btn btn-primary" href="#try">Try Ka-Chaow here</a>
+      <a class="btn btn-primary" href="https://kachaow.walhallaa.com/android"><small>Android, today</small>Join the beta</a>
     </div>
-    <p class="meta">iPhone, iPad and Android · English, Türkçe · Free, with an optional Ka-Chaow Pro</p>
+    <p class="meta">iPhone, iPad and Android · English and Türkçe · Free to read, with optional Pro · <a href="#try">Try speed reading here ↓</a></p>
   </div>
-  <div class="phone">
-    <video src="assets/media/kachaow-screen.mp4" poster="assets/media/kachaow-poster.jpg" autoplay muted loop playsinline aria-label="Ka-Chaow mode flashing a book one word at a time"></video>
+  <div class="fan" aria-label="App screenshots">
+    <img class="f1" src="assets/kachaow/01_read.webp" alt="Read mode: a book on a paper-like page" width="600" height="1304" fetchpriority="high">
+    <img class="f2" src="assets/kachaow/04_kachaow.webp" alt="Ka-Chaow speed reading: one word on a red focus letter at 450 words per minute" width="600" height="1304" fetchpriority="high">
+    <img class="f3" src="assets/kachaow/02_listen.webp" alt="Listen mode: a voice reads the book aloud and the current word is lit" width="600" height="1304" fetchpriority="high">
   </div>
 </header>
 
-<div class="demo" id="try">
-  <div class="stage" aria-live="off">
-    <div class="word" id="word" aria-hidden="true"><span class="l">Ka-</span><span class="p">C</span><span class="r">haow</span></div>
-    <div class="controls">
-      <p class="hint">Keep your eyes on the red letter. The words come to you.</p>
-      <div class="wpm">
-        <button type="button" id="slower" aria-label="Slower">−</button>
-        <output id="rate">300 wpm</output>
-        <button type="button" id="faster" aria-label="Faster">+</button>
-        <button type="button" class="play" id="play">Pause</button>
+<main id="main">
+<section class="wrap center" id="ways">
+  <p class="eyebrow">Three ways to read</p>
+  <h2>Pick how you read today<span class="dot">.</span></h2>
+  <p class="lede">Every book you import works in every mode. Start a chapter on the page, listen on the walk home, then speed through the last pages before bed.</p>
+  <div class="ways">
+    <a class="way" href="#read"><span class="n">01 · READ</span><h3>Pages like paper</h3><p>A real page curl, calm themes and the typography you like.</p></a>
+    <a class="way" href="#listen"><span class="n">02 · LISTEN</span><h3>Read aloud</h3><p>Natural voices, with every word lit as it is spoken.</p></a>
+    <a class="way" href="#speed"><span class="n">03 · SPEED</span><h3>Ka-Chaow</h3><p>One word at a time on a red focus letter. Your eyes stay still.</p></a>
+  </div>
+  <p class="follow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Your place follows you across modes, to the word.</p>
+</section>
+
+<section class="wrap mode" id="read">
+  <div class="shot"><img src="assets/kachaow/05_typography.webp" alt="Typography settings: fonts, size, spacing and page themes" width="600" height="1304" loading="lazy"></div>
+  <div>
+    <p class="eyebrow">01 · Read</p>
+    <h2>Reads like paper<span class="dot">.</span></h2>
+    <p class="lede">Long reading should feel calm. Ka-Chaow sets your books like a printed page and gets out of the way.</p>
+    <ul class="ticks">
+      <li><b>Turn pages your way.</b> A real page curl, a slide or a soft fade, or simply scroll. Two-page spreads on tablets.</li>
+      <li><b>Typography that cares.</b> Reading fonts including OpenDyslexic and Atkinson Hyperlegible, with size, spacing, margins and careful hyphenation in English and Turkish.</li>
+      <li><b>Easy on the eyes.</b> Paper, sepia and pure black pages, warm light after sunset, colour overlays and an optional line guide.</li>
+      <li><b>Pictures stay put.</b> Illustrations appear right where the author placed them.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap mode flip" id="listen">
+  <div>
+    <p class="eyebrow">02 · Listen</p>
+    <h2>Your books, read aloud<span class="dot">.</span></h2>
+    <p class="lede">A narrator for every book that never got an audiobook. Follow along as each word lights up, or close your eyes and just listen.</p>
+    <ul class="ticks">
+      <li><b>Free natural voices.</b> Your phone's own voices, plus free downloadable neural voices that run on your device, offline and private. <span class="tag free">Free</span></li>
+      <li><b>Studio Voices.</b> Lifelike cloud voices for when you want a real narrator feel, with a monthly listening allowance. Needs an internet connection. <span class="tag pro">Pro</span></li>
+      <li><b>Live speed.</b> Change the pace while it reads, and the voice keeps up.</li>
+      <li><b>Sleep timer and lock screen.</b> Stop after a few minutes or at the end of the chapter, and control playback without unlocking. With Pro, a Live Activity on the Lock Screen and Dynamic Island.</li>
+    </ul>
+  </div>
+  <div class="shot"><img src="assets/kachaow/02_listen.webp" alt="Listen mode with the current word lit in red" width="600" height="1304" loading="lazy"></div>
+</section>
+
+<section class="wrap mode" id="speed">
+  <div class="shot"><img src="assets/kachaow/06_guided.webp" alt="Guided mode: a highlight moves through the page" width="600" height="1304" loading="lazy"></div>
+  <div>
+    <p class="eyebrow">03 · Speed</p>
+    <h2>Speed is your superpower<span class="dot">.</span></h2>
+    <p class="lede">Ka-Chaow flashes each word on its red focus letter, so your eyes stop travelling and the words come to you.</p>
+    <ul class="ticks">
+      <li><b>Word or sentence flash.</b> One word at a time, aligned on its optimal recognition point, or a whole sentence when you prefer phrases.</li>
+      <li><b>Feels like reading, not a metronome.</b> Natural pauses at commas and full stops, a gentle ramp to start, and extra time for long or rare words.</li>
+      <li><b>Guided highlight.</b> Prefer the full page? A soft highlight moves word by word or sentence by sentence at your pace and turns the page for you.</li>
+    </ul>
+    <div class="speed-demo" id="try">
+      <div class="stage" aria-live="off">
+        <div class="word" id="word" aria-hidden="true"><span class="l">Ka-</span><span class="p">C</span><span class="r">haow</span></div>
+        <div class="controls">
+          <p class="hint">Try it: keep your eyes on the red letter.</p>
+          <div class="wpm">
+            <button type="button" id="slower" aria-label="Slower">−</button>
+            <output id="rate">300 wpm</output>
+            <button type="button" id="faster" aria-label="Faster">+</button>
+            <button type="button" class="play" id="play">Pause</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+</section>
+
+<div class="shots" role="region" aria-label="More screenshots" tabindex="0">
+  <img src="assets/kachaow/03_modes.webp" alt="Choosing a reading mode" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/07_library.webp" alt="Your library of imported books" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/08_goals.webp" alt="Daily goal and reading streak" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/01_read.webp" alt="Read mode" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/04_kachaow.webp" alt="Ka-Chaow speed reading" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/02_listen.webp" alt="Listen mode" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/05_typography.webp" alt="Typography settings" width="600" height="1304" loading="lazy">
+  <img src="assets/kachaow/06_guided.webp" alt="Guided mode" width="600" height="1304" loading="lazy">
 </div>
 
-<!-- Screenshots: drop assets/media/kachaow-shot-1.jpg … kachaow-shot-8.jpg in and this strip appears on its own. -->
-<div class="shots" id="shots" aria-label="Screenshots"></div>
-
-<main>
-<section class="wrap">
-  <p class="eyebrow">Four ways to read</p>
-  <h2>Pick the pace. Switch any time.</h2>
-  <p class="lede">Every mode works on every book you import and keeps the same place in it, so you can listen on the walk home and pick up on the page where the voice stopped.</p>
-  <div class="modes">
-    <div class="mode"><span class="n">01</span><h3>Ka-Ch<i>a</i>ow</h3><p>One word at a time, each centred on its red letter, so your eyes stop travelling. Long words, names and full stops get a little more time. Tap to pause and step back.</p></div>
-    <div class="mode"><span class="n">02</span><h3>Guided</h3><p>A soft highlight moves through the page at your speed. It keeps your place and gently pulls you forward without hiding the rest of the page.</p></div>
-    <div class="mode"><span class="n">03</span><h3>Read</h3><p>Turn real pages with a page curl, or scroll. Choose the paper, the font, the size and the spacing, with highlights and notes as you go.</p></div>
-    <div class="mode"><span class="n">04</span><h3>Listen</h3><p>Any book, read aloud, with each word lighting up as it is spoken. Follow along, or close your eyes.</p></div>
-  </div>
-</section>
-
-<section class="wrap split listen">
-  <div>
-    <p class="eyebrow">Listen</p>
-    <h2>A narrator for the books that never got an audiobook.</h2>
-    <p class="lede">Start with your phone's own voices or free on-device neural voices. Pro adds larger Advanced voices that still run offline, and lets you connect your own cloud voice account for studio-quality narration. Ka-Chaow Studio Voices, our own narrators, are coming soon.</p>
-  </div>
-  <ul>
-    <li><b>Live speed</b>Change the pace while it reads, and the voice keeps up.</li>
-    <li><b>Lock screen and Dynamic Island</b>A Live Activity shows the book and lets you control it without unlocking. <span class="pro-tag">Pro</span></li>
-    <li><b>Sleep timer</b>Fall asleep to a chapter; narration stops when the timer runs out.</li>
-    <li><b>Keeps going with the screen off</b>Background audio, with the usual media controls.</li>
-  </ul>
-</section>
-
-<section class="wrap">
-  <p class="eyebrow">Everything else</p>
-  <h2>A quiet reader that remembers for you.</h2>
+<section class="wrap" id="library">
+  <p class="eyebrow">Your library</p>
+  <h2>Bring any book. Keep everything you find<span class="dot">.</span></h2>
+  <p class="lede">Import from Files, iCloud Drive, Google Drive or straight from another app. Books are opened and cleaned up on your phone: running headers removed, broken lines rejoined, chapters found.</p>
   <div class="grid">
-    <div class="card"><h3>Your own books</h3><p>Import from Files, iCloud Drive, Google Drive or anywhere your phone keeps documents. Everything is read on the device; nothing is uploaded.</p>
-      <ul class="formats"><li>EPUB</li><li>PDF</li><li>DOCX</li><li>TXT</li><li>Markdown</li><li>HTML</li><li>RTF</li><li>ODT</li><li>FB2</li><li>MOBI</li><li>AZW3</li></ul></div>
-    <div class="card"><h3>Scanned PDFs</h3><p>Pages without a text layer are recognised on the device, so even a scan can be read word by word.</p></div>
-    <div class="card"><h3>Themes and type</h3><p>Paper, sepia and night pages, reading fonts including OpenDyslexic and Atkinson Hyperlegible, and the full library with Pro.</p></div>
-    <div class="card"><h3>Daily goals and streaks</h3><p>Set a few minutes a day and an optional gentle reminder. Today, this week and your streak are always free.</p></div>
-    <div class="card"><h3>Stats<span class="pro-tag">Pro</span></h3><p>Full history, per-book charts and your speed over time.</p></div>
-    <div class="card"><h3>Highlights and notes</h3><p>Mark passages in any mode. Pro exports a book's notebook to Markdown and your notes apps.</p></div>
-    <div class="card"><h3>Look up and translate</h3><p>Select a word for the system dictionary or translation, without leaving the book.</p></div>
-    <div class="card"><h3>English and Türkçe</h3><p>The whole app, and the Ka-Chaow pacing, in both languages, with voices for each.</p></div>
+    <div class="card wide"><h3>Every common format</h3><p>EPUB with its illustrations, PDF with on-device text recognition for scanned pages, and much more. DRM-free files only.</p>
+      <ul class="formats"><li>EPUB</li><li>PDF + OCR</li><li>DOCX</li><li>ODT</li><li>RTF</li><li>FB2</li><li>MOBI</li><li>AZW3</li><li>Markdown</li><li>HTML</li><li>TXT</li></ul></div>
+    <div class="card"><h3>Open from anywhere</h3><p>Tap Share or Open in on a book in Mail, Files, your browser or a chat, and it lands on your shelf.</p></div>
+    <div class="card"><h3>Highlights in five inks</h3><p>Mark passages in any mode, add notes, and find them all again in the book's notebook.</p>
+      <div class="inks" aria-hidden="true"><i style="background:#f2c94c"></i><i style="background:#7ed3a5"></i><i style="background:#7fb3f0"></i><i style="background:#f29bb5"></i><i style="background:#c49ef0"></i></div></div>
+    <div class="card"><h3>Look up as you read</h3><p>Select a word for the dictionary or a translation without leaving the page. Search the whole book.</p></div>
+    <div class="card"><h3>Goals, streaks and stats</h3><p>Set a few minutes a day, keep your streak alive and celebrate milestones. Full history and charts with Pro.</p></div>
+  </div>
+
+  <div class="nextup">
+    <span class="tag next" style="margin:0">Coming in the next update</span>
+    <h3 style="margin-top:12px">New, and almost here</h3>
+    <p class="lede" style="font-size:.97rem;margin:0">These are on their way in the next version. They are not in the app you can get today.</p>
+    <div class="grid">
+      <div class="card"><h3>Home Screen widgets</h3><p>Your current book, today's goal and your streak, one glance from your Home Screen.</p></div>
+      <div class="card"><h3>Save web articles</h3><p>Share a long article from your browser and read, hear or speed through it like a book.</p></div>
+      <div class="card"><h3>Export your highlights</h3><p>Send highlights and notes to Obsidian, Readwise or a CSV file.</p></div>
+      <div class="card"><h3>Chapter recaps</h3><p>A short recap of what you just read, made entirely on your device, on supported iPhones.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="wrap pro" id="pro">
+<section class="wrap" id="friends">
+  <div class="friends">
+    <div>
+      <span class="ribbon">Coming soon · not in the app yet</span>
+      <h2>Read with friends<span class="dot">.</span></h2>
+      <p class="lede">Reading is better together. We are building a small, quiet social layer on top of your reading, so a friend's progress gives you a little push to open your own book.</p>
+      <ul class="flist">
+        <li><b>Who's reading now</b>See when a friend is reading or listening right now, and to which book.</li>
+        <li><b>Friend streaks</b>A shared streak that grows on the days you both hit your own goal.</li>
+        <li><b>Nudges</b>Send a friend a gentle reminder to pick their book back up.</li>
+        <li><b>Reading rooms</b>Small rooms or clubs where you can react to passages together.</li>
+      </ul>
+      <div class="promise"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Privacy first.</b> Your books and notes never leave your device. You share only what you choose, and you can read privately any time. Accounts are optional, and the app keeps working without one.</span></div>
+      <p class="honest">Planned features. Details may change before they ship.</p>
+    </div>
+    <figure class="mock" aria-label="Illustration of the planned Friends screen">
+      <div class="mphone" aria-hidden="true"><div class="mscreen">
+        <div class="island"></div>
+        <h5>Friends</h5>
+        <div class="gh">Now</div>
+        <div class="kc">
+          <div class="row"><span class="av a1">EL</span><div class="who"><div class="nm">Elif</div><div class="st"><span class="live"></span>Reading now · <b>Kürk Mantolu Madonna</b></div></div><span class="cov c1"></span></div>
+          <div class="row"><span class="av a2">LI</span><div class="who"><div class="nm">Lina</div><div class="st"><span class="live"></span>Listening now · <b>Pride and Prejudice</b></div></div><span class="cov c2"></span></div>
+        </div>
+        <div class="gh">Friend streak</div>
+        <div class="kc streak"><span class="flame"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5-1.5 5-1.5 7.5A2.5 2.5 0 0 0 13 12c1.6 0 2.5-1.3 2.3-3C18 11 19 13.4 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.5 10 8 12 2z"/></svg></span><div><div class="big">12 days</div><div style="font-size:10.5px;color:#6e655c">You and Elif</div></div><span class="nudge">Nudge Elif</span></div>
+        <div class="gh">Reading room · Moby-Dick</div>
+        <div class="kc quote"><q>Call me Ishmael.</q><div class="reacts"><span>Emre ♥ 3</span><span>Lina: “that opening!”</span></div></div>
+        <div class="mtabs"><span>Library</span><span>Stats</span><span class="on">Friends</span><span>Settings</span></div>
+      </div></div>
+      <figcaption>Illustration of a planned feature</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="pro">
   <p class="eyebrow">Ka-Chaow Pro</p>
-  <h2>Read further. Listen better.</h2>
-  <p class="lede">The reader is complete for free: every reading mode, every import format, highlights and notes, themes, goals and streaks. Pro adds the things that cost us money to run or that power readers ask for.</p>
+  <h2>Free to read. Pro to go further<span class="dot">.</span></h2>
+  <p class="lede">All three ways to read, every import format, highlights and notes, goals and streaks, and the downloadable on-device voices are free. Pro adds lifelike voices and power-reader extras.</p>
+  <div class="compare">
+    <div class="card"><h3>Free <span class="tag free" style="margin:0">Always</span></h3>
+      <ul>
+        <li>Read, Listen and Speed, with your place shared across modes</li>
+        <li>System voices and free downloadable on-device neural voices, including the Advanced ones</li>
+        <li>Every import format, OCR for scanned PDFs</li>
+        <li>Highlights, notes, bookmarks, search and look-up</li>
+        <li>Daily goals, streaks, today and this week</li>
+        <li>Core fonts including OpenDyslexic and Atkinson Hyperlegible, and the core page themes</li>
+        <li>Three collections</li>
+      </ul></div>
+    <div class="card" style="border-color:rgba(226,58,58,.45)"><h3>Pro <span class="tag pro" style="margin:0">Optional</span></h3>
+      <ul>
+        <li>Studio Voices: lifelike cloud voices with a monthly listening allowance</li>
+        <li>Live Activity on the Lock Screen and Dynamic Island, with an editable sleep timer</li>
+        <li>Export highlights and notebooks to Markdown</li>
+        <li>The full font and page-theme library</li>
+        <li>Full reading history, per-book charts and speed trends</li>
+        <li>Unlimited collections</li>
+        <li>Cloud sync of your progress, highlights and notes across devices <small>(coming later, with an optional account)</small></li>
+      </ul></div>
+  </div>
   <div class="plans">
     <div class="plan"><h3>Monthly</h3><div class="price">$4.99 <span>/ month</span></div><p>Cancel any time.</p></div>
     <div class="plan best"><span class="badge">1-week free trial</span><h3>Yearly</h3><div class="price">$29.99 <span>/ year</span></div><p>Try it free for a week, then $29.99 a year. Half the price of paying monthly.</p></div>
     <div class="plan"><h3>Lifetime</h3><div class="price">$69.99 <span>once</span></div><p>Pay once, keep Pro. No subscription.</p></div>
   </div>
-  <ul class="includes">
-    <li>Cloud voices: connect your own cloud voice account for studio-quality narration of any book (Ka-Chaow Studio Voices coming soon)</li>
-    <li>Advanced on-device voices (Supertonic 3, Kokoro): richer and more human, offline and private</li>
-    <li>Lock-screen and Dynamic Island Live Activity with the sleep timer</li>
-    <li>Every reading font and page theme</li>
-    <li>Full statistics history and charts</li>
-    <li>Export highlights and notebooks</li>
-    <li>Unlimited collections</li>
-  </ul>
   <p class="fine">US prices; the store shows your local price before you buy. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period, and the free trial turns into the yearly plan unless cancelled before it ends. Manage or cancel in your App Store or Google Play account. See the <a href="kachaow-privacy-terms#terms">Terms</a> and <a href="kachaow-support">Support</a>.</p>
 </section>
 
-<section class="wrap privacy">
+<section class="wrap" id="privacy">
   <p class="eyebrow">Privacy</p>
-  <h2>Your books stay yours.</h2>
+  <h2>Your books stay yours<span class="dot">.</span></h2>
   <div class="grid">
-    <div class="card"><h3>No account, no tracking</h3><p>No sign-up, no analytics, no ads, no advertising identifier. Your library, notes and stats live on your device.</p></div>
-    <div class="card"><h3>What leaves the phone</h3><p>Purchases are handled by the App Store or Google Play and RevenueCat, under a random ID. Voice downloads come from GitHub.</p></div>
-    <div class="card"><h3>Cloud voices, only if you connect them</h3><p>If a Pro reader connects their own cloud voice account and picks one of its voices, only the passage being read aloud is sent, straight from the phone to that service, to turn it into speech. It never passes through us.</p></div>
+    <div class="card"><h3>No account needed</h3><p>Your library, notes and stats live on your device. No ads, no analytics, no tracking across apps.</p></div>
+    <div class="card"><h3>Only what's needed leaves</h3><p>An anonymous purchase check, the voices you choose to download, and, when you pick a Studio Voice, the passage being read aloud. Our server is in the EU and doesn't keep the text.</p></div>
+    <div class="card"><h3>On-device smarts</h3><p>Scanned pages are recognised on your phone, and the free neural voices run there too.</p></div>
   </div>
   <p class="fine">The details are in the <a href="kachaow-privacy-terms">Privacy Policy</a>.</p>
 </section>
+
+<section class="wrap faq" id="faq">
+  <p class="eyebrow">Questions</p>
+  <h2>Good to know<span class="dot">.</span></h2>
+  <details><summary>When can I download it?</summary><p>Ka-Chaow Reader is on its way to the App Store and Google Play. On Android you can <a href="https://kachaow.walhallaa.com/android">join the beta</a> today and help it launch.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. Reading, listening with free voices and speed reading are free, with no ads. Ka-Chaow Pro is optional and adds Studio Voices and extras.</p></details>
+  <details><summary>Which files can I open?</summary><p>EPUB, PDF (including scanned PDFs), DOCX, ODT, RTF, FB2, MOBI, AZW3, Markdown, HTML and plain text, as long as they are DRM-free.</p></details>
+  <details><summary>Does text to speech work offline?</summary><p>Yes, with your phone's voices and the free downloadable on-device voices. Studio Voices need an internet connection.</p></details>
+  <details><summary>What is speed reading in Ka-Chaow?</summary><p>Ka-Chaow shows one word (or one sentence) at a time, centred on a red focus letter, so your eyes don't have to move along the line. You choose the words per minute and can switch back to normal pages at any moment.</p></details>
+  <details><summary>Is it available in Turkish?</summary><p>Yes. The whole app, the pacing and the voices work in English and Turkish.</p></details>
+  <details><summary>Need help?</summary><p>Visit <a href="kachaow-support">Support</a> or write to <a href="mailto:info@walhallaa.com">info@walhallaa.com</a>.</p></details>
+</section>
+
+<div class="final">
+  <h2>Read it. Listen to it. Ka-Chaow it<span class="dot">.</span></h2>
+  <p class="lede" style="margin:0 auto">Coming soon to iPhone, iPad and Android.</p>
+  <div class="cta">
+    <span class="btn btn-store" aria-label="App Store, coming soon"><small>Coming soon on the</small>App Store</span>
+    <span class="btn btn-store" aria-label="Google Play, coming soon"><small>Coming soon on</small>Google Play</span>
+    <a class="btn btn-primary" href="https://kachaow.walhallaa.com/android"><small>Android, today</small>Join the beta</a>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -267,6 +555,10 @@
 <script>
 (function () {
   'use strict';
+  var top = document.getElementById('top');
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
   // Ka-Chaow in miniature: each word aligned on its pivot letter, with a
   // little more time for long words and punctuation.
   var text = 'Your eyes stop travelling. The words come to them instead, one at a time, each centred on its red letter. Long words, names and full stops get a little more time, so the rhythm feels like reading, not a metronome. Most people settle a little faster than they expect. Try plus and minus, then tap pause.';
@@ -274,7 +566,7 @@
   var el = document.getElementById('word');
   var rateEl = document.getElementById('rate');
   var playBtn = document.getElementById('play');
-  var wpm = 300, i = 0, timer = null;
+  var wpm = 300, i = 0, timer = null, wanted = true, visible = false;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function pivot(w) {
@@ -300,35 +592,19 @@
     i = (i + 1) % words.length;
     timer = setTimeout(tick, dwell(w) + (i === 0 ? 900 : 0));
   }
-  function setPlaying(on) {
+  function sync() {
     clearTimeout(timer); timer = null;
-    playBtn.textContent = on ? 'Pause' : 'Play';
-    if (on) tick();
+    playBtn.textContent = wanted ? 'Pause' : 'Play';
+    if (wanted && visible) tick();
   }
-  playBtn.addEventListener('click', function () { setPlaying(!timer); });
+  playBtn.addEventListener('click', function () { wanted = !wanted; visible = true; sync(); });
   document.getElementById('faster').addEventListener('click', function () { wpm = Math.min(900, wpm + 50); rateEl.textContent = wpm + ' wpm'; });
   document.getElementById('slower').addEventListener('click', function () { wpm = Math.max(150, wpm - 50); rateEl.textContent = wpm + ' wpm'; });
-  if (reduce) { playBtn.textContent = 'Play'; } else {
-    // Only run while the demo is on screen.
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { if (!timer && playBtn.textContent === 'Pause') tick(); } else { clearTimeout(timer); timer = null; } });
-    io.observe(el);
-  }
-
-  // Screenshots appear once they are added to assets/media.
-  var shots = document.getElementById('shots');
-  var alts = ['Ka-Chaow mode', 'Guided mode', 'Read mode', 'Listen', 'Library', 'Goals and streak', 'Stats', 'Ka-Chaow Pro'];
-  function load(n) {
-    if (n > 8) return;
-    var img = new Image();
-    img.onload = function () {
-      img.alt = alts[n - 1] || 'Screenshot';
-      img.loading = 'lazy';
-      shots.appendChild(img); shots.classList.add('has');
-      load(n + 1);
-    };
-    img.src = 'assets/media/kachaow-shot-' + n + '.jpg';
-  }
-  load(1);
+  if (reduce) wanted = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; sync(); }).observe(el);
+  } else { visible = true; }
+  sync();
 })();
 </script>
 </body>
